@@ -342,6 +342,16 @@ img.avp{width:48px;height:48px;border-radius:50%;object-fit:cover;display:block}
 <script type="text/javascript">
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","u8qoxt7ftl");
 </script>
+<script>
+  // Remember the ad click ids for 90 days (Tom, 1 Dec 2026). A parent who clicks an ad, leaves and
+  // comes back later to book still credits that ad. The latest ad click replaces an older one.
+  (function(){try{var q=new URLSearchParams(location.search),k=['gclid','gbraid','wbraid','fbclid','utm_source','utm_content','utm_campaign'];
+    if(k.some(function(x){return q.get(x)})){var o={t:Date.now()};k.forEach(function(x){if(q.get(x))o[x]=q.get(x)});localStorage.setItem('ima_click',JSON.stringify(o))}}catch(_){}})();
+  // The address's own values first, then the remembered ad click when it is under 90 days old.
+  window.imaClickParams=function(){var q=new URLSearchParams(location.search);try{var o=JSON.parse(localStorage.getItem('ima_click')||'{}');
+    if(o.t&&Date.now()-o.t<90*864e5&&!['gclid','gbraid','wbraid','fbclid'].some(function(x){return q.get(x)}))
+      Object.keys(o).forEach(function(x){if(x!=='t'&&!q.get(x))q.set(x,o[x])})}catch(_){}return q};
+</script>
 </head>
 <body>
 
@@ -866,7 +876,7 @@ img.avp{width:48px;height:48px;border-radius:50%;object-fit:cover;display:block}
     try{if(window.fbq)fbq('track','Lead',{value:27*kidRows.length,currency:'USD',content_name:'IMA $27 Trial'})}catch(_){}
     try{if(window.fbq)fbq('track','InitiateCheckout',{value:27*kidRows.length,currency:'USD',content_name:'IMA $27 Trial'})}catch(_){}
     btn.disabled=true;btn.textContent='Opening secure checkout...';
-    var qs=new URLSearchParams(location.search),sp=parent.indexOf(' '),cls=pickedClass();
+    var qs=(window.imaClickParams?imaClickParams():new URLSearchParams(location.search)),sp=parent.indexOf(' '),cls=pickedClass();
     // One name field: the first word is the first name, the rest (if any) the last name. Email is
     // optional here; when left blank Stripe asks for it on the payment screen.
     var payload={
