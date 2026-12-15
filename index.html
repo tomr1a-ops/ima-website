@@ -204,6 +204,8 @@ img.avp{width:48px;height:48px;border-radius:50%;object-fit:cover;display:block}
 .ask-consent{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start;margin-top:14px;font-size:12.5px;line-height:1.45;color:var(--muted);cursor:pointer}
 .ask-consent input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--blue)}
 .sms-consent{margin:14px 0 4px;text-align:left}
+.book-terms{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted);text-align:center}.book-terms a{color:inherit;text-decoration:underline}
+
 .ask .btn{margin-top:16px;justify-content:center}
 .ask-msg{margin:12px 0 0;font-size:14px;font-weight:600;text-align:center}
 .ask-msg.ok{color:#1a7a1a}.ask-msg.err{color:#d4372c}
@@ -408,6 +410,7 @@ img.avp{width:48px;height:48px;border-radius:50%;object-fit:cover;display:block}
       <label class="ask-consent sms-consent"><input type="checkbox" id="r_sms"> <span id="r_sms_text">Yes, Impact Martial Athletics may text me about my trial, including class times and a reminder if I don't finish checkout. Msg and data rates may apply. Msg frequency varies. Reply STOP to opt out.</span></label>
       <p class="err" id="err" role="alert" hidden></p>
       <button class="btn" type="submit">Claim Your $27 Trial <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="book-terms" id="r_terms_text">By booking, you agree to our <a href="/terms-of-service.html" target="_blank" rel="noopener">Terms</a> and <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
     </form>
   </div>
 </section>
@@ -886,7 +889,7 @@ img.avp{width:48px;height:48px;border-radius:50%;object-fit:cover;display:block}
         (cls?'. Picked class: '+cls.name+', '+dayLabel(cls.date,true)+' '+timeLabel(cls.start_time):''),
       referral_source:qs.get('utm_source')||(qs.get('fbclid')?'facebook':(qs.get('gclid')||qs.get('gbraid')||qs.get('wbraid'))?'google':null),landing_page:location.pathname.replace(/\/$/,''),
       // The parent's own answer to the texting checkbox, with the exact words they saw (6 Nov 2026).
-      sms_consent:document.getElementById('r_sms').checked,sms_consent_text:document.getElementById('r_sms_text').textContent,
+      sms_consent:document.getElementById('r_sms').checked,sms_consent_text:document.getElementById('r_sms_text').textContent,terms_agreed:true,terms_text:document.getElementById('r_terms_text').textContent,terms_version:'2026-12-15',
       fbclid:qs.get('fbclid'),gclid:qs.get('gclid'),gbraid:qs.get('gbraid'),wbraid:qs.get('wbraid'),ad_id:qs.get('utm_content'),campaign_id:qs.get('utm_campaign'),return_path:'/trial-v2'
     };
     if(cls)payload.class_id=cls.id;
